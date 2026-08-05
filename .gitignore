@@ -1,0 +1,24 @@
+# 数据（可重新生成：合成数据用 python -m src.synthetic，真实数据放 data/real/images/）
+data/
+
+# 训练输出
+runs/
+
+# 调试/中间输出
+output/
+
+# 旧版本权重（保留 matcode_real3_best.pt 与 .onnx）
+weights/matcode_best.pt
+weights/matcode_real_best.pt
+weights/matcode_real2_best.pt
+
+# 训练时 AMP 检查自动下载的文件
+yolo26n.pt
+
+# Python
+__pycache__/
+*.pyc
+
+# 本机工具配置
+reasonix.toml
+.reasonix/
