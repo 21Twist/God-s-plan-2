@@ -61,8 +61,15 @@ def detect_outer_border(img: np.ndarray) -> Optional[np.ndarray]:
     contours, _ = cv2.findContours(bw, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not contours:
         return None
-    # 取面积最大的轮廓（外框环的外边缘）
-    c = max(contours, key=cv2.contourArea)
+    h, w = bw.shape[:2]
+    # 图纸外框应覆盖画面较大比例（bbox ≥ 30% 画面面积）；
+    # 直接取最大面积可能选中图纸内部的大结构（如大表格），故先按覆盖比例筛选。
+    candidates = []
+    for c in contours:
+        x, y, cw, ch = cv2.boundingRect(c)
+        if (cw * ch) / (w * h) >= 0.30:
+            candidates.append((cv2.contourArea(c), c))
+    c = max(candidates, key=lambda t: t[0])[1] if candidates else max(contours, key=cv2.contourArea)
     # 最小外接矩形四角（对轻微透视的图纸近似够准，且无方向歧义）
     rect = cv2.minAreaRect(c)
     ring = order_corners(cv2.boxPoints(rect))

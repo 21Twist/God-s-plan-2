@@ -22,3 +22,5 @@ __pycache__/
 # 本机工具配置
 reasonix.toml
 .reasonix/
+czur_license.txt
+

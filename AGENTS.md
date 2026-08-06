@@ -21,6 +21,7 @@
 - 真实数据预处理（原图→转正图+标注，训练前必做）：`python scripts/prep_real.py`
 - 端到端推理：`python pipeline.py --image <图> [--weights weights/matcode_real3_best.pt] [--out output/result.jpg] [--save-rectified]`
 - 端到端评估：`python scripts/eval_e2e.py`（合成 60 张）/ `python scripts/eval_real.py`（真实 6 张）
+- CZUR 拍照+检测（双击）：`detect_scan_one.py` + `拍照检测.bat`（部署在 `C:\Users\L8053\Desktop\CZUR\input\`），流程：连4服务器→初始化→开摄像头→彩色拍照→递增命名→检测→输出 `CZUR\result\`
 - 合成器回归：`python scripts/sanity_check.py`
 
 ## Architecture
